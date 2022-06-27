@@ -2,6 +2,7 @@ package getting_products
 
 import (
 	"context"
+
 	"github.com/mehdihadeli/store-golang-microservice-sample/pkg/logger"
 	"github.com/mehdihadeli/store-golang-microservice-sample/services/catalogs/write_service/config"
 	"github.com/mehdihadeli/store-golang-microservice-sample/services/catalogs/write_service/internal/products/contracts/repositories"
@@ -24,12 +25,12 @@ func (c *GetProductsHandler) Handle(ctx context.Context, query GetProducts) (*Ge
 	span, ctx := opentracing.StartSpanFromContext(ctx, "GetProductsHandler.Handle")
 	defer span.Finish()
 
-	products, err := c.pgRepo.GetAllProducts(ctx)
+	products, err := c.pgRepo.GetAllProducts(ctx, query.ListQuery)
 	if err != nil {
 		return nil, err
 	}
 
-	productsDto := mappers.ProductsToProductsDto(products)
+	listResultDto := mappers.ListResultToListResultDto(products, mappers.ProductsToProductsDto)
 
-	return &GetProductsResponseDto{Products: productsDto}, nil
+	return &GetProductsResponseDto{Products: listResultDto}, nil
 }

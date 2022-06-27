@@ -33,6 +33,9 @@ func (ep *getProductsEndpoint) MapRoute() {
 // @Description Get all products
 // @Accept json
 // @Produce json
+// @Param page query string false "Page"
+// @Param size query string false "Size"
+// @Param orderBy query string false "OrderBy"
 // @Success 200 {object} getting_products.GetProductsResponseDto
 // @Router /products [get]
 func (ep *getProductsEndpoint) getAllProducts() echo.HandlerFunc {
@@ -42,19 +45,26 @@ func (ep *getProductsEndpoint) getAllProducts() echo.HandlerFunc {
 		ctx, span := tracing.StartHttpServerTracerSpan(c, "getProductsEndpoint.getAllProducts")
 		defer span.Finish()
 
-		query := getting_products.NewGetProducts()
+		listQuery, err := utils.GetListQueryFromCtx(c)
+		if err != nil {
+			utils.LogResponseError(c, ep.infrastructure.Log, err)
+			return httpErrors.ErrorResponse(err, ep.infrastructure.Cfg.Http.DebugErrorsResponse)
+		}
+
+		query := getting_products.GetProducts{listQuery}
+
 		queryResult, err := ep.mediator.Send(ctx, query)
 
 		if err != nil {
 			ep.infrastructure.Log.WarnMsg("GetProducts", err)
 			ep.infrastructure.Metrics.ErrorHttpRequests.Inc()
-			return httpErrors.ErrorCtxResponse(c, err, ep.infrastructure.Cfg.Http.DebugErrorsResponse)
+			return httpErrors.ErrorResponse(err, ep.infrastructure.Cfg.Http.DebugErrorsResponse)
 		}
 
 		response, ok := queryResult.(*getting_products.GetProductsResponseDto)
 		err = utils.CheckType(ok)
 		if err != nil {
-			return httpErrors.ErrorCtxResponse(c, err, ep.infrastructure.Cfg.Http.DebugErrorsResponse)
+			return httpErrors.ErrorResponse(err, ep.infrastructure.Cfg.Http.DebugErrorsResponse)
 		}
 
 		ep.infrastructure.Metrics.SuccessHttpRequests.Inc()
