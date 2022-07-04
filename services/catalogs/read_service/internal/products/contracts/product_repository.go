@@ -1,10 +1,9 @@
-package repositories
+package contracts
 
 import (
 	"context"
-
 	"github.com/mehdihadeli/store-golang-microservice-sample/pkg/utils"
-	"github.com/mehdihadeli/store-golang-microservice-sample/services/catalogs/write_service/internal/products/models"
+	"github.com/mehdihadeli/store-golang-microservice-sample/services/catalogs/read_service/internal/products/models"
 	uuid "github.com/satori/go.uuid"
 )
 
@@ -16,3 +15,4 @@ type ProductRepository interface {
 	UpdateProduct(ctx context.Context, product *models.Product) (*models.Product, error)
 	DeleteProductByID(ctx context.Context, uuid uuid.UUID) error
 }
+
