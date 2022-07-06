@@ -6,6 +6,7 @@ import (
 	"github.com/mehdihadeli/store-golang-microservice-sample/pkg/utils"
 	"github.com/mehdihadeli/store-golang-microservice-sample/services/catalogs/write_service/internal/products/delivery"
 	"github.com/mehdihadeli/store-golang-microservice-sample/services/catalogs/write_service/internal/products/features/getting_products"
+	"github.com/mehdihadeli/store-golang-microservice-sample/services/catalogs/write_service/internal/products/features/getting_products/dtos"
 	"net/http"
 )
 
@@ -27,9 +28,9 @@ func (ep *getProductsEndpoint) MapRoute() {
 // @Description Get all products
 // @Accept json
 // @Produce json
-// @Param getProductsRequestDto query getting_products.GetProductsRequestDto false "GetProductsRequestDto"
-// @Success 200 {object} getting_products.GetProductsResponseDto
-// @Router /products [get]
+// @Param getProductsRequestDto query dtos.GetProductsRequestDto false "GetProductsRequestDto"
+// @Success 200 {object} dtos.GetProductsResponseDto
+// @Router /api/v1/products [get]
 func (ep *getProductsEndpoint) getAllProducts() echo.HandlerFunc {
 	return func(c echo.Context) error {
 
@@ -43,7 +44,7 @@ func (ep *getProductsEndpoint) getAllProducts() echo.HandlerFunc {
 			return err
 		}
 
-		request := &getting_products.GetProductsRequestDto{ListQuery: listQuery}
+		request := &dtos.GetProductsRequestDto{ListQuery: listQuery}
 		if err := c.Bind(request); err != nil {
 			ep.Log.WarnMsg("Bind", err)
 			tracing.TraceErr(span, err)
@@ -60,7 +61,7 @@ func (ep *getProductsEndpoint) getAllProducts() echo.HandlerFunc {
 			return err
 		}
 
-		response, ok := queryResult.(*getting_products.GetProductsResponseDto)
+		response, ok := queryResult.(*dtos.GetProductsResponseDto)
 		err = utils.CheckType(ok)
 		if err != nil {
 			tracing.TraceErr(span, err)

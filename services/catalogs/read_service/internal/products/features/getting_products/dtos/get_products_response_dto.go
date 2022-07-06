@@ -1,8 +1,8 @@
-package getting_products
+package dtos
 
 import (
 	"github.com/mehdihadeli/store-golang-microservice-sample/pkg/utils"
-	"github.com/mehdihadeli/store-golang-microservice-sample/services/catalogs/write_service/internal/products/dto"
+	"github.com/mehdihadeli/store-golang-microservice-sample/services/catalogs/read_service/internal/products/dto"
 )
 
 type GetProductsResponseDto struct {
