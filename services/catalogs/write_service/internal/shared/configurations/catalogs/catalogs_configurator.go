@@ -35,7 +35,7 @@ func (c *catalogsServiceConfigurator) ConfigureCatalogsService(ctx context.Conte
 	}
 
 	pc := configurations.NewProductsModuleConfigurator(infrastructureConfigurations)
-	err = pc.ConfigureProductsModule()
+	err = pc.ConfigureProductsModule(ctx)
 	if err != nil {
 		return err, nil
 	}
@@ -46,7 +46,7 @@ func (c *catalogsServiceConfigurator) ConfigureCatalogsService(ctx context.Conte
 	}
 
 	c.echo.GET("", func(c echo.Context) error {
-		return c.String(http.StatusOK, "Catalogs Service is running...")
+		return c.String(http.StatusOK, "Catalogs Write-Service is running...")
 	})
 
 	return nil, infraCleanup
