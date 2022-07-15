@@ -7,7 +7,6 @@ import (
 	"github.com/mehdihadeli/store-golang-microservice-sample/pkg/tracing"
 	"github.com/mehdihadeli/store-golang-microservice-sample/services/catalogs/read_service/internal/products/contracts/grpc/kafka_messages"
 	"github.com/mehdihadeli/store-golang-microservice-sample/services/catalogs/read_service/internal/products/delivery"
-	"github.com/mehdihadeli/store-golang-microservice-sample/services/catalogs/read_service/internal/products/features/creating_product/dtos"
 	"github.com/segmentio/kafka-go"
 	"google.golang.org/protobuf/proto"
 	"time"
@@ -33,7 +32,7 @@ var (
 func (c *createProductConsumer) Consume(ctx context.Context, r *kafka.Reader, m kafka.Message) {
 	c.Metrics.CreateProductKafkaMessages.Inc()
 
-	ctx, span := tracing.StartKafkaConsumerTracerSpan(ctx, m.Headers, "readerMessageProcessor.processProductCreated")
+	ctx, span := tracing.StartKafkaConsumerTracerSpan(ctx, m.Headers, "createProductConsumer.Consume")
 	defer span.Finish()
 
 	msg := &kafka_messages.ProductCreated{}
@@ -55,19 +54,17 @@ func (c *createProductConsumer) Consume(ctx context.Context, r *kafka.Reader, m 
 	}
 
 	if err := retry.Do(func() error {
-		result, err := mediatr.Send[*dtos.CreateProductResponseDto](ctx, command)
+		_, err := mediatr.Send[*CreateProductResponseDto, *CreateProduct](ctx, command)
 		if err != nil {
 			tracing.TraceErr(span, err)
 			return err
 		}
 
-		c.Log.Infof("(product created) id: {%s}", result.ProductID)
-
 		return nil
 	}, append(retryOptions, retry.Context(ctx))...); err != nil {
 		c.Log.WarnMsg("CreateProduct.Handle", err)
 		tracing.TraceErr(span, err)
-		c.Metrics.ErrorKafkaMessages.Inc()
+		c.CommitErrMessage(ctx, r, m)
 		return
 	}
 
