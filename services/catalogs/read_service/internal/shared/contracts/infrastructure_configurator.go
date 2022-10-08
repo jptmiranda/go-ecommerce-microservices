@@ -1,7 +1,9 @@
 package contracts
 
-import "context"
+import (
+	"context"
+)
 
 type InfrastructureConfigurator interface {
-	ConfigInfrastructures(ctx context.Context) (InfrastructureConfiguration, error, func())
+	ConfigInfrastructures(ctx context.Context) (InfrastructureConfigurations, func(), error)
 }
