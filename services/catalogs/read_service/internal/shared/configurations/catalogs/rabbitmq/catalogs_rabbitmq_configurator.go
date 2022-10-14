@@ -10,7 +10,7 @@ import (
 	"github.com/mehdihadeli/store-golang-microservice-sample/services/catalogs/read_service/internal/shared/contracts"
 )
 
-func ConfigCatalogsRabbitMQ(ctx context.Context, mqConfig *config2.RabbitMQConfig, infra contracts.InfrastructureConfigurations) (bus.Bus, error) {
+func ConfigCatalogsRabbitMQ(ctx context.Context, mqConfig *config2.RabbitMQConfig, infra *contracts.InfrastructureConfigurations) (bus.Bus, error) {
 	return rabbitmqBus.NewRabbitMQBus(
 		ctx,
 		mqConfig,
@@ -18,6 +18,6 @@ func ConfigCatalogsRabbitMQ(ctx context.Context, mqConfig *config2.RabbitMQConfi
 			// Products RabbitMQ configuration
 			rabbitmq.ConfigProductsRabbitMQ(builder, infra)
 		},
-		infra.EventSerializer(),
-		infra.Log())
+		infra.EventSerializer,
+		infra.Log)
 }
