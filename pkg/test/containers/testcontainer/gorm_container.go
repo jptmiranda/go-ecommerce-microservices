@@ -4,25 +4,24 @@ import (
 	"context"
 	"fmt"
 	"github.com/docker/go-connections/nat"
-	"github.com/mehdihadeli/store-golang-microservice-sample/pkg/gormPostgres"
+	"github.com/mehdihadeli/store-golang-microservice-sample/pkg/gorm_postgres"
 	"github.com/mehdihadeli/store-golang-microservice-sample/pkg/test/containers/contracts"
 	"github.com/testcontainers/testcontainers-go"
 	"github.com/testcontainers/testcontainers-go/wait"
 	"gorm.io/gorm"
-	"strconv"
 	"testing"
 )
 
-type testContainerGormContainer struct {
+type gormTestContainers struct {
 	container      testcontainers.Container
 	defaultOptions *contracts.PostgresContainerOptions
 }
 
-func NewTestContainerGormContainer() *testContainerGormContainer {
-	return &testContainerGormContainer{
+func NewGormTestContainers() *gormTestContainers {
+	return &gormTestContainers{
 		defaultOptions: &contracts.PostgresContainerOptions{
 			Database:  "test_db",
-			Port:      5432,
+			Port:      "5432",
 			Host:      "localhost",
 			UserName:  "testcontainers",
 			Password:  "testcontainers",
@@ -33,7 +32,7 @@ func NewTestContainerGormContainer() *testContainerGormContainer {
 	}
 }
 
-func (g *testContainerGormContainer) Start(ctx context.Context, t *testing.T, options ...*contracts.PostgresContainerOptions) (*gorm.DB, error) {
+func (g *gormTestContainers) Start(ctx context.Context, t *testing.T, options ...*contracts.PostgresContainerOptions) (*gorm.DB, error) {
 	//https://github.com/testcontainers/testcontainers-go
 	//https://dev.to/remast/go-integration-tests-using-testcontainers-9o5
 	containerReq := g.getRunOptions(options...)
@@ -49,7 +48,7 @@ func (g *testContainerGormContainer) Start(ctx context.Context, t *testing.T, op
 		return nil, err
 	}
 
-	port, err := nat.NewPort("tcp", strconv.Itoa(g.defaultOptions.Port))
+	port, err := nat.NewPort("tcp", g.defaultOptions.Port)
 
 	// get a free random host hostPort
 	hostPort, err := dbContainer.MappedPort(ctx, port)
@@ -68,7 +67,7 @@ func (g *testContainerGormContainer) Start(ctx context.Context, t *testing.T, op
 	// Clean up the container after the test is complete
 	t.Cleanup(func() { _ = dbContainer.Terminate(ctx) })
 
-	db, err := gormPostgres.NewGorm(&gormPostgres.Config{
+	db, err := gormPostgres.NewGorm(&gormPostgres.GormConfig{
 		Port:     g.defaultOptions.HostPort,
 		Host:     host,
 		Password: g.defaultOptions.Password,
@@ -80,11 +79,11 @@ func (g *testContainerGormContainer) Start(ctx context.Context, t *testing.T, op
 	return db.DB, nil
 }
 
-func (g *testContainerGormContainer) Cleanup(ctx context.Context) error {
+func (g *gormTestContainers) Cleanup(ctx context.Context) error {
 	return g.container.Terminate(ctx)
 }
 
-func (g *testContainerGormContainer) getRunOptions(opts ...*contracts.PostgresContainerOptions) testcontainers.ContainerRequest {
+func (g *gormTestContainers) getRunOptions(opts ...*contracts.PostgresContainerOptions) testcontainers.ContainerRequest {
 	if len(opts) > 0 && opts[0] != nil {
 		option := opts[0]
 		if option.ImageName != "" {
@@ -93,7 +92,7 @@ func (g *testContainerGormContainer) getRunOptions(opts ...*contracts.PostgresCo
 		if option.Host != "" {
 			g.defaultOptions.Host = option.Host
 		}
-		if option.Port != 0 {
+		if option.Port != "" {
 			g.defaultOptions.Port = option.Port
 		}
 		if option.UserName != "" {
@@ -113,7 +112,7 @@ func (g *testContainerGormContainer) getRunOptions(opts ...*contracts.PostgresCo
 	//}
 	//g.defaultOptions.HostPort = hostFreePort
 
-	port, _ := nat.NewPort("tcp", strconv.Itoa(g.defaultOptions.Port))
+	port, _ := nat.NewPort("tcp", g.defaultOptions.Port)
 
 	containerReq := testcontainers.ContainerRequest{
 		Image:        fmt.Sprintf("%s:%s", g.defaultOptions.ImageName, g.defaultOptions.Tag),
