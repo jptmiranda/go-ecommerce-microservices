@@ -1,11 +1,16 @@
 #!/bin/bash
 set -e
 
-if [ "$2" == "-install" ]; then
-  curl -sSfL https://raw.githubusercontent.com/golangci/golangci-lint/master/install.sh | sh -s -- -b $(go env GOPATH)/bin v1.43.0
-fi
-
 readonly service="$1"
 
-cd "./internal/services/$service"
+if [ "$service" = "pkg" ]; then
+      cd "./internal/pkg"
+# Check if input is not empty or null
+elif [ -n "$service"  ]; then
+    cd "./internal/services/$service"
+fi
+
+# https://golangci-lint.run/usage/linters/
+# https://golangci-lint.run/usage/configuration/
+# https://golangci-lint.run/usage/quick-start/
 golangci-lint run

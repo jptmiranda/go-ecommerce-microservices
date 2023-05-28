@@ -1,19 +1,19 @@
 package rabbitmq
 
 import (
-    "context"
-    "testing"
-    "time"
+	"context"
+	"testing"
+	"time"
 
-    uuid "github.com/satori/go.uuid"
-    "github.com/stretchr/testify/require"
+	uuid "github.com/satori/go.uuid"
+	"github.com/stretchr/testify/require"
 
-    messageConsumer "github.com/mehdihadeli/go-ecommerce-microservices/internal/pkg/messaging/consumer"
-    types2 "github.com/mehdihadeli/go-ecommerce-microservices/internal/pkg/messaging/types"
-    rabbitmqConfigurations "github.com/mehdihadeli/go-ecommerce-microservices/internal/pkg/rabbitmq/configurations"
-    consumerConfigurations "github.com/mehdihadeli/go-ecommerce-microservices/internal/pkg/rabbitmq/consumer/configurations"
-    "github.com/mehdihadeli/go-ecommerce-microservices/internal/pkg/test/messaging/consumer"
-    testUtils "github.com/mehdihadeli/go-ecommerce-microservices/internal/pkg/test/utils"
+	messageConsumer "github.com/mehdihadeli/go-ecommerce-microservices/internal/pkg/messaging/consumer"
+	"github.com/mehdihadeli/go-ecommerce-microservices/internal/pkg/messaging/types"
+	rabbitmqConfigurations "github.com/mehdihadeli/go-ecommerce-microservices/internal/pkg/rabbitmq/configurations"
+	consumerConfigurations "github.com/mehdihadeli/go-ecommerce-microservices/internal/pkg/rabbitmq/consumer/configurations"
+	"github.com/mehdihadeli/go-ecommerce-microservices/internal/pkg/test/messaging/consumer"
+	testUtils "github.com/mehdihadeli/go-ecommerce-microservices/internal/pkg/test/utils"
 )
 
 func Test_RabbitMQ_Container(t *testing.T) {
@@ -38,7 +38,7 @@ func Test_RabbitMQ_Container(t *testing.T) {
 	// wait for consumers ready to consume before publishing messages (for preventing messages lost)
 	time.Sleep(time.Second * 1)
 
-	err = rabbitmq.PublishMessage(context.Background(), &ProducerConsumerMessage{Data: "ssssssssss", Message: types2.NewMessage(uuid.NewV4().String())}, nil)
+	err = rabbitmq.PublishMessage(context.Background(), &ProducerConsumerMessage{Data: "ssssssssss", Message: types.NewMessage(uuid.NewV4().String())}, nil)
 	if err != nil {
 		return
 	}
@@ -55,6 +55,6 @@ func Test_RabbitMQ_Container(t *testing.T) {
 }
 
 type ProducerConsumerMessage struct {
-	*types2.Message
+	*types.Message
 	Data string
 }
