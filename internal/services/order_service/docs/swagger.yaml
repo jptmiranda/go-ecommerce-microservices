@@ -1,33 +1,5 @@
 definitions:
-  dtos.CreateOrderRequestDto:
-    properties:
-      accountEmail:
-        type: string
-      deliveryAddress:
-        type: string
-      deliveryTime:
-        type: string
-      shopItems:
-        items:
-          $ref: '#/definitions/dtos.ShopItemDto'
-        type: array
-    type: object
-  dtos.CreateOrderResponseDto:
-    properties:
-      orderId:
-        type: string
-    type: object
-  dtos.GetOrderByIdResponseDto:
-    properties:
-      order:
-        $ref: '#/definitions/dtos.OrderReadDto'
-    type: object
-  dtos.GetOrdersResponseDto:
-    properties:
-      orders:
-        type: object
-    type: object
-  dtos.OrderReadDto:
+  github_com_mehdihadeli_go-ecommerce-microservices_internal_services_orderservice_internal_orders_dtos_v1.OrderReadDto:
     properties:
       accountEmail:
         type: string
@@ -53,7 +25,7 @@ definitions:
         type: string
       shopItems:
         items:
-          $ref: '#/definitions/dtos.ShopItemReadDto'
+          $ref: '#/definitions/github_com_mehdihadeli_go-ecommerce-microservices_internal_services_orderservice_internal_orders_dtos_v1.ShopItemReadDto'
         type: array
       submitted:
         type: boolean
@@ -62,7 +34,7 @@ definitions:
       updatedAt:
         type: string
     type: object
-  dtos.ShopItemDto:
+  github_com_mehdihadeli_go-ecommerce-microservices_internal_services_orderservice_internal_orders_dtos_v1.ShopItemDto:
     properties:
       description:
         type: string
@@ -73,7 +45,7 @@ definitions:
       title:
         type: string
     type: object
-  dtos.ShopItemReadDto:
+  github_com_mehdihadeli_go-ecommerce-microservices_internal_services_orderservice_internal_orders_dtos_v1.ShopItemReadDto:
     properties:
       description:
         type: string
@@ -83,6 +55,34 @@ definitions:
         type: integer
       title:
         type: string
+    type: object
+  ? github_com_mehdihadeli_go-ecommerce-microservices_internal_services_orderservice_internal_orders_features_creating_order_v1_dtos.CreateOrderRequestDto
+  : properties:
+      accountEmail:
+        type: string
+      deliveryAddress:
+        type: string
+      deliveryTime:
+        type: string
+      shopItems:
+        items:
+          $ref: '#/definitions/github_com_mehdihadeli_go-ecommerce-microservices_internal_services_orderservice_internal_orders_dtos_v1.ShopItemDto'
+        type: array
+    type: object
+  ? github_com_mehdihadeli_go-ecommerce-microservices_internal_services_orderservice_internal_orders_features_creating_order_v1_dtos.CreateOrderResponseDto
+  : properties:
+      Id:
+        type: string
+    type: object
+  ? github_com_mehdihadeli_go-ecommerce-microservices_internal_services_orderservice_internal_orders_features_getting_order_by_id_v1_dtos.GetOrderByIdResponseDto
+  : properties:
+      order:
+        $ref: '#/definitions/github_com_mehdihadeli_go-ecommerce-microservices_internal_services_orderservice_internal_orders_dtos_v1.OrderReadDto'
+    type: object
+  ? github_com_mehdihadeli_go-ecommerce-microservices_internal_services_orderservice_internal_orders_features_getting_orders_v1_dtos.GetOrdersResponseDto
+  : properties:
+      orders:
+        $ref: '#/definitions/utils.ListResult-github_com_mehdihadeli_go-ecommerce-microservices_internal_services_orderservice_internal_orders_dtos_v1_OrderReadDto'
     type: object
   utils.FilterModel:
     properties:
@@ -92,6 +92,21 @@ definitions:
         type: string
       value:
         type: string
+    type: object
+  ? utils.ListResult-github_com_mehdihadeli_go-ecommerce-microservices_internal_services_orderservice_internal_orders_dtos_v1_OrderReadDto
+  : properties:
+      items:
+        items:
+          $ref: '#/definitions/github_com_mehdihadeli_go-ecommerce-microservices_internal_services_orderservice_internal_orders_dtos_v1.OrderReadDto'
+        type: array
+      page:
+        type: integer
+      size:
+        type: integer
+      totalItems:
+        type: integer
+      totalPage:
+        type: integer
     type: object
 info:
   contact:
@@ -122,7 +137,7 @@ paths:
         "200":
           description: OK
           schema:
-            $ref: '#/definitions/dtos.GetOrdersResponseDto'
+            $ref: '#/definitions/github_com_mehdihadeli_go-ecommerce-microservices_internal_services_orderservice_internal_orders_features_getting_orders_v1_dtos.GetOrdersResponseDto'
       summary: Get all orders
       tags:
       - Orders
@@ -136,14 +151,14 @@ paths:
         name: CreateOrderRequestDto
         required: true
         schema:
-          $ref: '#/definitions/dtos.CreateOrderRequestDto'
+          $ref: '#/definitions/github_com_mehdihadeli_go-ecommerce-microservices_internal_services_orderservice_internal_orders_features_creating_order_v1_dtos.CreateOrderRequestDto'
       produces:
       - application/json
       responses:
         "201":
           description: Created
           schema:
-            $ref: '#/definitions/dtos.CreateOrderResponseDto'
+            $ref: '#/definitions/github_com_mehdihadeli_go-ecommerce-microservices_internal_services_orderservice_internal_orders_features_creating_order_v1_dtos.CreateOrderResponseDto'
       summary: Create order
       tags:
       - Orders
@@ -164,7 +179,7 @@ paths:
         "200":
           description: OK
           schema:
-            $ref: '#/definitions/dtos.GetOrderByIdResponseDto'
+            $ref: '#/definitions/github_com_mehdihadeli_go-ecommerce-microservices_internal_services_orderservice_internal_orders_features_getting_order_by_id_v1_dtos.GetOrderByIdResponseDto'
       summary: Get order by id
       tags:
       - Orders

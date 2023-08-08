@@ -1,5 +1,5 @@
 definitions:
-  dto.ProductDto:
+  github_com_mehdihadeli_go-ecommerce-microservices_internal_services_catalogreadservice_internal_products_dto.ProductDto:
     properties:
       createdAt:
         type: string
@@ -16,20 +16,20 @@ definitions:
       updatedAt:
         type: string
     type: object
-  dtos.GetProductByIdResponseDto:
-    properties:
+  ? github_com_mehdihadeli_go-ecommerce-microservices_internal_services_catalogreadservice_internal_products_features_get_product_by_id_v1_dtos.GetProductByIdResponseDto
+  : properties:
       product:
-        $ref: '#/definitions/dto.ProductDto'
+        $ref: '#/definitions/github_com_mehdihadeli_go-ecommerce-microservices_internal_services_catalogreadservice_internal_products_dto.ProductDto'
     type: object
-  dtos.GetProductsResponseDto:
-    properties:
+  ? github_com_mehdihadeli_go-ecommerce-microservices_internal_services_catalogreadservice_internal_products_features_getting_products_v1_dtos.GetProductsResponseDto
+  : properties:
       products:
-        type: object
+        $ref: '#/definitions/utils.ListResult-github_com_mehdihadeli_go-ecommerce-microservices_internal_services_catalogreadservice_internal_products_dto_ProductDto'
     type: object
-  dtos.SearchProductsResponseDto:
-    properties:
+  ? github_com_mehdihadeli_go-ecommerce-microservices_internal_services_catalogreadservice_internal_products_features_searching_products_v1_dtos.SearchProductsResponseDto
+  : properties:
       products:
-        type: object
+        $ref: '#/definitions/utils.ListResult-github_com_mehdihadeli_go-ecommerce-microservices_internal_services_catalogreadservice_internal_products_dto_ProductDto'
     type: object
   utils.FilterModel:
     properties:
@@ -39,6 +39,34 @@ definitions:
         type: string
       value:
         type: string
+    type: object
+  utils.ListQuery:
+    properties:
+      filters:
+        items:
+          $ref: '#/definitions/utils.FilterModel'
+        type: array
+      orderBy:
+        type: string
+      page:
+        type: integer
+      size:
+        type: integer
+    type: object
+  ? utils.ListResult-github_com_mehdihadeli_go-ecommerce-microservices_internal_services_catalogreadservice_internal_products_dto_ProductDto
+  : properties:
+      items:
+        items:
+          $ref: '#/definitions/github_com_mehdihadeli_go-ecommerce-microservices_internal_services_catalogreadservice_internal_products_dto.ProductDto'
+        type: array
+      page:
+        type: integer
+      size:
+        type: integer
+      totalItems:
+        type: integer
+      totalPage:
+        type: integer
     type: object
 info:
   contact:
@@ -69,7 +97,7 @@ paths:
         "200":
           description: OK
           schema:
-            $ref: '#/definitions/dtos.GetProductsResponseDto'
+            $ref: '#/definitions/github_com_mehdihadeli_go-ecommerce-microservices_internal_services_catalogreadservice_internal_products_features_getting_products_v1_dtos.GetProductsResponseDto'
       summary: Get all product
       tags:
       - Products
@@ -90,7 +118,7 @@ paths:
         "200":
           description: OK
           schema:
-            $ref: '#/definitions/dtos.GetProductByIdResponseDto'
+            $ref: '#/definitions/github_com_mehdihadeli_go-ecommerce-microservices_internal_services_catalogreadservice_internal_products_features_get_product_by_id_v1_dtos.GetProductByIdResponseDto'
       summary: Get product
       tags:
       - Products
@@ -101,24 +129,15 @@ paths:
       description: Search products
       parameters:
       - in: query
-        name: orderBy
-        type: string
-      - in: query
-        name: page
-        type: integer
-      - in: query
         name: search
         type: string
-      - in: query
-        name: size
-        type: integer
       produces:
       - application/json
       responses:
         "200":
           description: OK
           schema:
-            $ref: '#/definitions/dtos.SearchProductsResponseDto'
+            $ref: '#/definitions/github_com_mehdihadeli_go-ecommerce-microservices_internal_services_catalogreadservice_internal_products_features_searching_products_v1_dtos.SearchProductsResponseDto'
       summary: Search products
       tags:
       - Products

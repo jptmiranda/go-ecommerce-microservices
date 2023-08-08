@@ -1,5 +1,5 @@
 definitions:
-  dtoV1.ProductDto:
+  github_com_mehdihadeli_go-ecommerce-microservices_internal_services_catalogwriteservice_internal_products_dto_v1.ProductDto:
     properties:
       createdAt:
         type: string
@@ -14,8 +14,8 @@ definitions:
       updatedAt:
         type: string
     type: object
-  dtos.CreateProductRequestDto:
-    properties:
+  ? github_com_mehdihadeli_go-ecommerce-microservices_internal_services_catalogwriteservice_internal_products_features_creating_product_v1_dtos.CreateProductRequestDto
+  : properties:
       description:
         type: string
       name:
@@ -23,28 +23,28 @@ definitions:
       price:
         type: number
     type: object
-  dtos.CreateProductResponseDto:
-    properties:
+  ? github_com_mehdihadeli_go-ecommerce-microservices_internal_services_catalogwriteservice_internal_products_features_creating_product_v1_dtos.CreateProductResponseDto
+  : properties:
       productId:
         type: string
     type: object
-  dtos.GetProductByIdResponseDto:
-    properties:
+  ? github_com_mehdihadeli_go-ecommerce-microservices_internal_services_catalogwriteservice_internal_products_features_getting_product_by_id_v1_dtos.GetProductByIdResponseDto
+  : properties:
       product:
-        $ref: '#/definitions/dtoV1.ProductDto'
+        $ref: '#/definitions/github_com_mehdihadeli_go-ecommerce-microservices_internal_services_catalogwriteservice_internal_products_dto_v1.ProductDto'
     type: object
-  dtos.GetProductsResponseDto:
-    properties:
+  ? github_com_mehdihadeli_go-ecommerce-microservices_internal_services_catalogwriteservice_internal_products_features_getting_products_v1_dtos.GetProductsResponseDto
+  : properties:
       products:
-        type: object
+        $ref: '#/definitions/utils.ListResult-github_com_mehdihadeli_go-ecommerce-microservices_internal_services_catalogwriteservice_internal_products_dto_v1_ProductDto'
     type: object
-  dtos.SearchProductsResponseDto:
-    properties:
+  ? github_com_mehdihadeli_go-ecommerce-microservices_internal_services_catalogwriteservice_internal_products_features_searching_product_v1_dtos.SearchProductsResponseDto
+  : properties:
       products:
-        type: object
+        $ref: '#/definitions/utils.ListResult-github_com_mehdihadeli_go-ecommerce-microservices_internal_services_catalogwriteservice_internal_products_dto_v1_ProductDto'
     type: object
-  dtos.UpdateProductRequestDto:
-    properties:
+  ? github_com_mehdihadeli_go-ecommerce-microservices_internal_services_catalogwriteservice_internal_products_features_updating_product_v1_dtos.UpdateProductRequestDto
+  : properties:
       description:
         type: string
       name:
@@ -60,6 +60,34 @@ definitions:
         type: string
       value:
         type: string
+    type: object
+  utils.ListQuery:
+    properties:
+      filters:
+        items:
+          $ref: '#/definitions/utils.FilterModel'
+        type: array
+      orderBy:
+        type: string
+      page:
+        type: integer
+      size:
+        type: integer
+    type: object
+  ? utils.ListResult-github_com_mehdihadeli_go-ecommerce-microservices_internal_services_catalogwriteservice_internal_products_dto_v1_ProductDto
+  : properties:
+      items:
+        items:
+          $ref: '#/definitions/github_com_mehdihadeli_go-ecommerce-microservices_internal_services_catalogwriteservice_internal_products_dto_v1.ProductDto'
+        type: array
+      page:
+        type: integer
+      size:
+        type: integer
+      totalItems:
+        type: integer
+      totalPage:
+        type: integer
     type: object
 info:
   contact:
@@ -90,7 +118,7 @@ paths:
         "200":
           description: OK
           schema:
-            $ref: '#/definitions/dtos.GetProductsResponseDto'
+            $ref: '#/definitions/github_com_mehdihadeli_go-ecommerce-microservices_internal_services_catalogwriteservice_internal_products_features_getting_products_v1_dtos.GetProductsResponseDto'
       summary: Get all product
       tags:
       - Products
@@ -104,14 +132,14 @@ paths:
         name: CreateProductRequestDto
         required: true
         schema:
-          $ref: '#/definitions/dtos.CreateProductRequestDto'
+          $ref: '#/definitions/github_com_mehdihadeli_go-ecommerce-microservices_internal_services_catalogwriteservice_internal_products_features_creating_product_v1_dtos.CreateProductRequestDto'
       produces:
       - application/json
       responses:
         "201":
           description: Created
           schema:
-            $ref: '#/definitions/dtos.CreateProductResponseDto'
+            $ref: '#/definitions/github_com_mehdihadeli_go-ecommerce-microservices_internal_services_catalogwriteservice_internal_products_features_creating_product_v1_dtos.CreateProductResponseDto'
       summary: Create product
       tags:
       - Products
@@ -130,7 +158,7 @@ paths:
       - application/json
       responses:
         "204":
-          description: ""
+          description: No Content
       summary: Delete product
       tags:
       - Products
@@ -150,7 +178,7 @@ paths:
         "200":
           description: OK
           schema:
-            $ref: '#/definitions/dtos.GetProductByIdResponseDto'
+            $ref: '#/definitions/github_com_mehdihadeli_go-ecommerce-microservices_internal_services_catalogwriteservice_internal_products_features_getting_product_by_id_v1_dtos.GetProductByIdResponseDto'
       summary: Get product by id
       tags:
       - Products
@@ -164,7 +192,7 @@ paths:
         name: UpdateProductRequestDto
         required: true
         schema:
-          $ref: '#/definitions/dtos.UpdateProductRequestDto'
+          $ref: '#/definitions/github_com_mehdihadeli_go-ecommerce-microservices_internal_services_catalogwriteservice_internal_products_features_updating_product_v1_dtos.UpdateProductRequestDto'
       - description: Product ID
         in: path
         name: id
@@ -174,7 +202,7 @@ paths:
       - application/json
       responses:
         "204":
-          description: ""
+          description: No Content
       summary: Update product
       tags:
       - Products
@@ -185,24 +213,15 @@ paths:
       description: Search products
       parameters:
       - in: query
-        name: orderBy
-        type: string
-      - in: query
-        name: page
-        type: integer
-      - in: query
         name: search
         type: string
-      - in: query
-        name: size
-        type: integer
       produces:
       - application/json
       responses:
         "200":
           description: OK
           schema:
-            $ref: '#/definitions/dtos.SearchProductsResponseDto'
+            $ref: '#/definitions/github_com_mehdihadeli_go-ecommerce-microservices_internal_services_catalogwriteservice_internal_products_features_searching_product_v1_dtos.SearchProductsResponseDto'
       summary: Search products
       tags:
       - Products

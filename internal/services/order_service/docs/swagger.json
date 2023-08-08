@@ -44,7 +44,7 @@
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/dtos.GetOrdersResponseDto"
+                            "$ref": "#/definitions/github_com_mehdihadeli_go-ecommerce-microservices_internal_services_orderservice_internal_orders_features_getting_orders_v1_dtos.GetOrdersResponseDto"
                         }
                     }
                 }
@@ -68,7 +68,7 @@
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/dtos.CreateOrderRequestDto"
+                            "$ref": "#/definitions/github_com_mehdihadeli_go-ecommerce-microservices_internal_services_orderservice_internal_orders_features_creating_order_v1_dtos.CreateOrderRequestDto"
                         }
                     }
                 ],
@@ -76,7 +76,7 @@
                     "201": {
                         "description": "Created",
                         "schema": {
-                            "$ref": "#/definitions/dtos.CreateOrderResponseDto"
+                            "$ref": "#/definitions/github_com_mehdihadeli_go-ecommerce-microservices_internal_services_orderservice_internal_orders_features_creating_order_v1_dtos.CreateOrderResponseDto"
                         }
                     }
                 }
@@ -108,7 +108,7 @@
                     "200": {
                         "description": "OK",
                         "schema": {
-                            "$ref": "#/definitions/dtos.GetOrderByIdResponseDto"
+                            "$ref": "#/definitions/github_com_mehdihadeli_go-ecommerce-microservices_internal_services_orderservice_internal_orders_features_getting_order_by_id_v1_dtos.GetOrderByIdResponseDto"
                         }
                     }
                 }
@@ -116,51 +116,7 @@
         }
     },
     "definitions": {
-        "dtos.CreateOrderRequestDto": {
-            "type": "object",
-            "properties": {
-                "accountEmail": {
-                    "type": "string"
-                },
-                "deliveryAddress": {
-                    "type": "string"
-                },
-                "deliveryTime": {
-                    "type": "string"
-                },
-                "shopItems": {
-                    "type": "array",
-                    "items": {
-                        "$ref": "#/definitions/dtos.ShopItemDto"
-                    }
-                }
-            }
-        },
-        "dtos.CreateOrderResponseDto": {
-            "type": "object",
-            "properties": {
-                "orderId": {
-                    "type": "string"
-                }
-            }
-        },
-        "dtos.GetOrderByIdResponseDto": {
-            "type": "object",
-            "properties": {
-                "order": {
-                    "$ref": "#/definitions/dtos.OrderReadDto"
-                }
-            }
-        },
-        "dtos.GetOrdersResponseDto": {
-            "type": "object",
-            "properties": {
-                "orders": {
-                    "type": "object"
-                }
-            }
-        },
-        "dtos.OrderReadDto": {
+        "github_com_mehdihadeli_go-ecommerce-microservices_internal_services_orderservice_internal_orders_dtos_v1.OrderReadDto": {
             "type": "object",
             "properties": {
                 "accountEmail": {
@@ -199,7 +155,7 @@
                 "shopItems": {
                     "type": "array",
                     "items": {
-                        "$ref": "#/definitions/dtos.ShopItemReadDto"
+                        "$ref": "#/definitions/github_com_mehdihadeli_go-ecommerce-microservices_internal_services_orderservice_internal_orders_dtos_v1.ShopItemReadDto"
                     }
                 },
                 "submitted": {
@@ -213,7 +169,7 @@
                 }
             }
         },
-        "dtos.ShopItemDto": {
+        "github_com_mehdihadeli_go-ecommerce-microservices_internal_services_orderservice_internal_orders_dtos_v1.ShopItemDto": {
             "type": "object",
             "properties": {
                 "description": {
@@ -230,7 +186,7 @@
                 }
             }
         },
-        "dtos.ShopItemReadDto": {
+        "github_com_mehdihadeli_go-ecommerce-microservices_internal_services_orderservice_internal_orders_dtos_v1.ShopItemReadDto": {
             "type": "object",
             "properties": {
                 "description": {
@@ -244,6 +200,50 @@
                 },
                 "title": {
                     "type": "string"
+                }
+            }
+        },
+        "github_com_mehdihadeli_go-ecommerce-microservices_internal_services_orderservice_internal_orders_features_creating_order_v1_dtos.CreateOrderRequestDto": {
+            "type": "object",
+            "properties": {
+                "accountEmail": {
+                    "type": "string"
+                },
+                "deliveryAddress": {
+                    "type": "string"
+                },
+                "deliveryTime": {
+                    "type": "string"
+                },
+                "shopItems": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/github_com_mehdihadeli_go-ecommerce-microservices_internal_services_orderservice_internal_orders_dtos_v1.ShopItemDto"
+                    }
+                }
+            }
+        },
+        "github_com_mehdihadeli_go-ecommerce-microservices_internal_services_orderservice_internal_orders_features_creating_order_v1_dtos.CreateOrderResponseDto": {
+            "type": "object",
+            "properties": {
+                "Id": {
+                    "type": "string"
+                }
+            }
+        },
+        "github_com_mehdihadeli_go-ecommerce-microservices_internal_services_orderservice_internal_orders_features_getting_order_by_id_v1_dtos.GetOrderByIdResponseDto": {
+            "type": "object",
+            "properties": {
+                "order": {
+                    "$ref": "#/definitions/github_com_mehdihadeli_go-ecommerce-microservices_internal_services_orderservice_internal_orders_dtos_v1.OrderReadDto"
+                }
+            }
+        },
+        "github_com_mehdihadeli_go-ecommerce-microservices_internal_services_orderservice_internal_orders_features_getting_orders_v1_dtos.GetOrdersResponseDto": {
+            "type": "object",
+            "properties": {
+                "orders": {
+                    "$ref": "#/definitions/utils.ListResult-github_com_mehdihadeli_go-ecommerce-microservices_internal_services_orderservice_internal_orders_dtos_v1_OrderReadDto"
                 }
             }
         },
@@ -258,6 +258,29 @@
                 },
                 "value": {
                     "type": "string"
+                }
+            }
+        },
+        "utils.ListResult-github_com_mehdihadeli_go-ecommerce-microservices_internal_services_orderservice_internal_orders_dtos_v1_OrderReadDto": {
+            "type": "object",
+            "properties": {
+                "items": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/github_com_mehdihadeli_go-ecommerce-microservices_internal_services_orderservice_internal_orders_dtos_v1.OrderReadDto"
+                    }
+                },
+                "page": {
+                    "type": "integer"
+                },
+                "size": {
+                    "type": "integer"
+                },
+                "totalItems": {
+                    "type": "integer"
+                },
+                "totalPage": {
+                    "type": "integer"
                 }
             }
         }
